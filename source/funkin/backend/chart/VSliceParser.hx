@@ -132,11 +132,16 @@ class VSliceParser {
 							params: [values.x, values.y, useNull ? null : arr[1], useNull ? null : arr[2], useNull ? null : arr[3], useNull ? null : arr[4], true]
 						});
 					}
-					if (!isPosOnly) result.events.push({
-						time: event.t,
-						name: "Camera Movement",
-						params: arr
-					});
+					if (!isPosOnly){
+					    arr.push(values.x ?? 0);
+					    arr.push(values.y ?? 0);
+
+    					result.events.push({
+    						time: event.t,
+    						name: "Camera Movement",
+    						params: arr
+    					});
+					}
 				case "PlayAnimation":
 					result.events.push({
 						time: event.t,
